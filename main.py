@@ -218,6 +218,7 @@ def solve(data):
     nums = list(map(int, data.split()))
     answers = []
     cache = {}
+    bit = _BIT
     i = 1
     for _ in range(nums[0]):
         n, m = nums[i], nums[i + 1]
@@ -226,8 +227,8 @@ def solve(data):
         for _ in range(m):
             u, v = nums[i], nums[i + 1]
             i += 2
-            adj[u] |= _BIT[v]
-            adj[v] |= _BIT[u]
+            adj[u] |= bit[v]
+            adj[v] |= bit[u]
         key = (n, tuple(adj))
         ans = cache.get(key)
         if ans is None:
